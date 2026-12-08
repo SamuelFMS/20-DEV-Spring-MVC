@@ -7,7 +7,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 @Controller @RequiredArgsConstructor
@@ -23,5 +25,19 @@ public class ArticleController {
         model.addAttribute("listArticle", articles);
         model.addAttribute("keyword", keyword);
         return "articles"; // Retourne au Dispatcher Servlet le fichier "articles.html"
+    }
+
+    @PostMapping("/delete")
+    public String deleteArticle(@RequestParam("id") Long id,
+                                @RequestParam(name="page", defaultValue = "0")int page,
+                                @RequestParam(name="keyword", defaultValue ="") String keyword,
+                                RedirectAttributes redirectAttributes) {
+
+        articleService.deleteArticle(id);
+
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
+
+        return "redirect:/index";
     }
 }
