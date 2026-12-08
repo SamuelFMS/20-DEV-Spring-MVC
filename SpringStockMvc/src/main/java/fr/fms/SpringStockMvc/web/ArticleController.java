@@ -21,6 +21,7 @@ public class ArticleController {
         //List<Article> articles = articleService.getAllArticles();
         Page<Article> articles = articleService.searchArticles(keyword, page, 5);
         model.addAttribute("listArticle", articles);
+        model.addAttribute("keyword", keyword);
         return "articles"; // Retourne au Dispatcher Servlet le fichier "articles.html"
     }
 }
