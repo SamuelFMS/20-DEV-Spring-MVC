@@ -21,4 +21,8 @@ public class ArticleService {
     public Page<Article> getArticlesByPage(int page, int pageSize) {
         return articleRepository.findAll(PageRequest.of(page, pageSize, Sort.by("id")));
     }
+
+    public Page<Article> searchArticles(String keyword, int page, int pageSize) {
+        return articleRepository.findByNameContains(keyword, PageRequest.of(page, pageSize, Sort.by("id")));
+    }
 }
