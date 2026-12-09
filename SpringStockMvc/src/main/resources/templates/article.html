@@ -10,6 +10,7 @@
     <form th:action="@{/save}"
           th:object="${article}"
           method="post">
+        <input type="hidden" th:field="*{id}" />
         <div class="mb-3">
             <label for="name" class="form-label">Nom</label>
             <input type="text" class="form-control" id="name" th:field="*{name}" th:errorclass="is-invalid">

@@ -49,4 +49,8 @@ public class ArticleService {
     public void saveArticle(Article article) {
         articleRepository.save(article);
     }
+
+    public Article getArticleById(long id) {
+        return articleRepository.findById(id).orElse(null);
+    }
 }

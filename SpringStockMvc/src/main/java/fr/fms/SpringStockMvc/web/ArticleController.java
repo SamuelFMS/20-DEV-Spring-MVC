@@ -55,8 +55,9 @@ public class ArticleController {
     }
 
     @GetMapping("/article")
-    public String article(Model model){
-        model.addAttribute("article", new Article());
+    public String article(Model model, @RequestParam(required = false) Long id) {
+        Article article = id == null ? new Article() : articleService.getArticleById(id);
+        model.addAttribute("article", article);
         return "article";
     }
 
