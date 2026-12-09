@@ -12,7 +12,8 @@
           method="post">
         <div class="mb-3">
             <label for="name" class="form-label">Nom</label>
-            <input type="text" class="form-control" id="name" th:field="*{name}">
+            <input type="text" class="form-control" id="name" th:field="*{name}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
         </div>
         <div class="mb-3">
             <label for="price" class="form-label">Prix</label>

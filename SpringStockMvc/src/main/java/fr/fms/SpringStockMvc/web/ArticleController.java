@@ -2,10 +2,12 @@ package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.services.ArticleService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,7 +51,10 @@ public class ArticleController {
     }
 
     @PostMapping("/save")
-    public String saveArticle(@ModelAttribute("article") Article article) {
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult) {
+        if(bindingResult.hasErrors()){
+            return "article";
+        }
         articleService.saveArticle(article);
         return "redirect:/index";
     }
