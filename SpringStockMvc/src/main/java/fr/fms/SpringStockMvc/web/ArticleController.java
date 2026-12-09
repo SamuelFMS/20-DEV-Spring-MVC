@@ -30,7 +30,7 @@ public class ArticleController {
                         @RequestParam(name="keyword", defaultValue = "")String keyword,
                         @RequestParam(name="categoryId", defaultValue = "") String categoryId){
         //List<Article> articles = articleService.getAllArticles();
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        Page<Article> articles = articleService.searchArticlesByCategoryId(keyword, categoryId, page, 5);
         List<Category> categories = categoryService.getCategories();
         model.addAttribute("listArticle", articles);
         model.addAttribute("keyword", keyword);

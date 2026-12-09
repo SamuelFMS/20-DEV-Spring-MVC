@@ -17,12 +17,13 @@
             <form method="get" th:action="@{/index}">
                 <input type="hidden" name="keyword" th:value="${keyword}">
                 <input type="hidden" name="page" th:value="${currentPage}">
-                <button class="btn btn-outline-primary" name="categoryId" value="">
-                    All
+                <button class="btn btn-outline-primary" name="categoryId" value=""
+                        th:classappend="${categoryId == null or categoryId == ''} ? 'active' : ''">
+                    Tous
                 </button>
                 <button th:each="category : ${categories}"
                         class="btn btn-outline-primary"
-                        th:classappend="${selectedCategory == category.id} ? 'active' : ''"
+                        th:classappend="${categoryId == category.id.toString()} ? 'active' : ''"
                         name="categoryId"
                         th:value="${category.id}"
                         th:text="${category.name}">
