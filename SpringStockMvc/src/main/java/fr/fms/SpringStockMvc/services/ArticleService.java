@@ -29,4 +29,8 @@ public class ArticleService {
     public void deleteArticle(long id) {
         articleRepository.deleteById(id);
     }
+
+    public void saveArticle(Article article) {
+        articleRepository.save(article);
+    }
 }
