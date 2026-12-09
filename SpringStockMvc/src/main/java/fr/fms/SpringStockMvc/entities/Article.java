@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -20,4 +21,6 @@ public class Article {
     @Size(min = 1, max = 100, message="Le nom doit contenir entre 1 et 100 caractères")
     private String name;
     private double price;
+    @ManyToOne
+    private Category category;
 }
