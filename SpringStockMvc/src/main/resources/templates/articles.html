@@ -70,6 +70,15 @@
                             </button>
                         </form>
                     </td>
+                    <td>
+                        <form th:action="@{/edit}" method="post">
+                            <input type="hidden" name="id" th:value="${article.id}">
+                            <input type="hidden" name="categoryId" th:value="${categoryId}">
+                            <button type="submit" class="btn btn-outline-primary">
+                                &nbsp;Modifier&nbsp;
+                            </button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
