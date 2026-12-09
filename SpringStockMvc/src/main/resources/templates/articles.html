@@ -13,8 +13,25 @@
                 Liste des articles
             </div>
         </div>
+        <div class="container mt-4">
+            <form method="get" th:action="@{/index}">
+                <input type="hidden" name="keyword" th:value="${keyword}">
+                <input type="hidden" name="page" th:value="${currentPage}">
+                <button class="btn btn-outline-primary" name="categoryId" value="">
+                    All
+                </button>
+                <button th:each="category : ${categories}"
+                        class="btn btn-outline-primary"
+                        th:classappend="${selectedCategory == category.id} ? 'active' : ''"
+                        name="categoryId"
+                        th:value="${category.id}"
+                        th:text="${category.name}">
+                </button>
+            </form>
+        </div>
         <div class="card-body">
             <form th:action="@{/index}" method="get">
+                <input type="hidden" name="categoryId" th:value="${categoryId}">
                 <div class="input-group mb-3">
                     <label class="input-group-text" for="keyword">Zone de recherche</label>
                     <input id="keyword"
@@ -46,6 +63,7 @@
                             <input type="hidden" name="id" th:value="${article.id}">
                             <input type="hidden" name="page" th:value="${listArticle.number}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
+                            <input type="hidden" name="categoryId" th:value="${categoryId}">
                             <button type="submit" class="btn btn-danger">
                                 &nbsp;Supprimer&nbsp;
                             </button>
@@ -61,7 +79,7 @@
                     th:each="i : ${#numbers.sequence(0, listArticle.totalPages-1)}"
                     th:classappend="${i == listArticle.number ? 'active' : ''}">
                     <a class="page-link"
-                       th:href="@{/index(page=${i}, keyword=${keyword})}"
+                       th:href="@{/index(page=${i}, keyword=${keyword}, categoryId=${categoryId})}"
                        th:text="${i + 1}">
                     </a>
                 </li>

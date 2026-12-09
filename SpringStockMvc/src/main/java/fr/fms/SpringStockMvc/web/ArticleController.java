@@ -1,7 +1,9 @@
 package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.entities.Category;
 import fr.fms.SpringStockMvc.services.ArticleService;
+import fr.fms.SpringStockMvc.services.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -14,19 +16,26 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 
 @Controller @RequiredArgsConstructor
 public class ArticleController {
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name="page", defaultValue = "0") int page,
-                        @RequestParam(name="keyword", defaultValue = "")String keyword) {
+                        @RequestParam(name="keyword", defaultValue = "")String keyword,
+                        @RequestParam(name="categoryId", defaultValue = "") String categoryId){
         //List<Article> articles = articleService.getAllArticles();
         Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        List<Category> categories = categoryService.getCategories();
         model.addAttribute("listArticle", articles);
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categories", categories);
+        model.addAttribute("categoryId", categoryId);
         return "articles"; // Retourne au Dispatcher Servlet le fichier "articles.html"
     }
 
@@ -34,13 +43,14 @@ public class ArticleController {
     public String deleteArticle(@RequestParam("id") Long id,
                                 @RequestParam(name="page", defaultValue = "0")int page,
                                 @RequestParam(name="keyword", defaultValue ="") String keyword,
+                                @RequestParam(name="categoryId", defaultValue = "") String categoryId,
                                 RedirectAttributes redirectAttributes) {
 
         articleService.deleteArticle(id);
 
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
-
+        redirectAttributes.addAttribute("categoryId", categoryId);
         return "redirect:/index";
     }
 
