@@ -22,7 +22,7 @@ public class ClientService {
         if(clientToVerify == null) {
             return false;
         }
-        return encoder.matches(clientToVerify.getHashedpassword(), password);
+        return encoder.matches(password, clientToVerify.getHashedpassword());
     }
 
     public Client tryCreateUser(String username, String password, Role role) {
