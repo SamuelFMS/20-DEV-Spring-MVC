@@ -2,9 +2,14 @@ package fr.fms.SpringStockMvc;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.dao.CategoryRepository;
+import fr.fms.SpringStockMvc.dao.RoleRepository;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Category;
+import fr.fms.SpringStockMvc.entities.Client;
+import fr.fms.SpringStockMvc.entities.Role;
+import fr.fms.SpringStockMvc.services.ClientService;
 import lombok.RequiredArgsConstructor;
+import org.apache.catalina.User;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,6 +19,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringStockMvcApplication implements CommandLineRunner {
 	private final ArticleRepository articleRepository;
 	private final CategoryRepository categoryRepository;
+	private final RoleRepository roleRepository;
+	private final ClientService clientService;
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringStockMvcApplication.class, args);
@@ -38,5 +45,9 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 		articleRepository.save(new Article(null, "MSI B5685", 200, ordinateur));
 		articleRepository.save(new Article(null, "MSI C5682", 500, ordinateur));
 		articleRepository.save(new Article(null, "MSI D5885", 200, ordinateur));
+
+		Role roleAdmin = new Role(null,"ROLE_ADMIN", null);
+		roleRepository.save(roleAdmin);
+		clientService.tryCreateUser("admin", "testadmin", roleAdmin);
 	}
 }
