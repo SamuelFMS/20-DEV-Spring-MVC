@@ -78,34 +78,4 @@ public class ArticleController {
         articleService.saveArticle(article);
         return "redirect:/index";
     }
-
-    @PostMapping("/cart-add")
-    public String addToCart(@RequestParam Long idArticle,
-                            @RequestParam(name="page", defaultValue = "0")int page,
-                            @RequestParam(name="keyword", defaultValue ="") String keyword,
-                            @RequestParam(name="categoryId", defaultValue = "") String categoryId,
-                            HttpSession httpSession,
-                            RedirectAttributes redirectAttributes) {
-        cartService.add(idArticle,1, httpSession);
-        redirectAttributes.addAttribute("page", page);
-        redirectAttributes.addAttribute("keyword", keyword);
-        redirectAttributes.addAttribute("categoryId", categoryId);
-        return "redirect:/index";
-    }
-
-    @PostMapping("/cart-update")
-    public String updateCart(Model model,
-                             @RequestParam Long idArticle,
-                             @RequestParam int quantity,
-                             @RequestParam(name="page", defaultValue = "0")int page,
-                             @RequestParam(name="keyword", defaultValue ="") String keyword,
-                             @RequestParam(name="categoryId", defaultValue = "") String categoryId,
-                             HttpSession httpSession,
-                             RedirectAttributes redirectAttributes){
-        cartService.set(idArticle,quantity, httpSession);
-        redirectAttributes.addAttribute("page", page);
-        redirectAttributes.addAttribute("keyword", keyword);
-        redirectAttributes.addAttribute("categoryId", categoryId);
-        return "redirect:/index";
-    }
 }
