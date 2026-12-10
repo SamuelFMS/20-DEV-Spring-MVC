@@ -53,4 +53,8 @@ public class ArticleService {
     public Article getArticleById(long id) {
         return articleRepository.findById(id).orElse(null);
     }
+
+    public List<Article> findByIds(List<Long> ids) {
+        return articleRepository.findAllById(ids);
+    }
 }

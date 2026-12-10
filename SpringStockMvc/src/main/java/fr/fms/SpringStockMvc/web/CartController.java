@@ -1,5 +1,7 @@
 package fr.fms.SpringStockMvc.web;
 
+import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.services.ArticleService;
 import fr.fms.SpringStockMvc.services.CartService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -10,14 +12,26 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @Controller
 @RequiredArgsConstructor
 public class CartController {
     private final CartService cartService;
-
+    private final ArticleService articleService;
     @GetMapping("/cart")
     public String panier(Model model, HttpSession session) {
-        model.addAttribute("cart", cartService.get(session));
+        Map<Long, Integer> monPanier = cartService.get(session);
+        List<Long> mesIdsArticles = monPanier.keySet().stream().toList();
+        List<Article> articlePanier = articleService.findByIds(mesIdsArticles);
+        Map<Article, Integer> monPanierArticle = new HashMap<>();
+        for (Article article : articlePanier) {
+            monPanierArticle.put(article, monPanier.get(article.getId()));
+        }
+
+        model.addAttribute("cart", monPanierArticle);
         return "panier";
     }
 
