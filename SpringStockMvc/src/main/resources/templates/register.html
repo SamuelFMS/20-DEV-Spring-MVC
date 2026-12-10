@@ -12,16 +12,23 @@
             <div class="card-body p-4">
                 <h3 class="text-center mb-4">Inscription</h3>
 
-                <form th:action="@{/register}" method="post">
+                <form th:action="@{/register}"
+                      th:object="${client}"
+                      method="post">
+                    <input type="hidden" th:field="*{id}" />
                     <div class="mb-3">
                         <label for="username" class="form-label">Identifiant</label>
                         <input type="text" class="form-control" id="username"
-                               name="username" placeholder="Votre identifiant" required>
+                               name="username" placeholder="Votre identifiant"
+                               th:field="*{user}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{user}"></div>
                     </div>
                     <div class="mb-4">
                         <label for="password" class="form-label">Mot de passe</label>
                         <input type="password" class="form-control" id="password"
-                               name="password" placeholder="Votre mot de passe" required>
+                               name="hashedpassword" placeholder="Votre mot de passe"
+                               th:field="*{hashedpassword}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{hashedpassword}"></div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">
                         S'inscrire
