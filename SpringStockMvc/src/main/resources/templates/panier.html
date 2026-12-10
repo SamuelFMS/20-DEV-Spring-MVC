@@ -1,19 +1,53 @@
-<!Doctype html>
+<!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title>Panier</title>
+    <title>Mon panier</title>
 </head>
 <body>
+
 <main layout:fragment="content">
-    <div class="container mt-4">
-    <p>Hello</p>
-        <li th:each="article : ${cart}">
-            <span th:text="${article.key.getName()}"></span>
-            <span th:text="${article.value}"></span>
-        </li>
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h2 class="fw-bold">Mon panier</h2>
+            <p class="text-muted">Retrouvez ici les articles que vous souhaitez commander.</p>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+
+                <div th:each="article : ${cart}"
+                     class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                    <div>
+                        <h5 class="mb-1 fw-semibold"
+                            th:text="${article.key.getName()}">
+                        </h5>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="badge bg-primary rounded-pill px-3 py-2"
+                              th:text="${article.value}">
+                        </span>
+                    </div>
+
+                </div>
+
+                <div th:if="${#maps.isEmpty(cart)}"
+                     class="text-center py-5">
+                    <p class="text-muted mb-0">Votre panier est vide.</p>
+                </div>
+
+            </div>
+        </div>
+        <h4 class="mb-1 fw-semibold">Total
+            <span th:text="${total}"></span><span>€</span>
+        </h4>
+
     </div>
 </main>
+
 </body>
 </html>

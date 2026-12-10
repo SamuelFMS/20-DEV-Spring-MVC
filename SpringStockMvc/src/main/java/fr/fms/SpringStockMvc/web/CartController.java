@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,17 +22,23 @@ import java.util.Map;
 public class CartController {
     private final CartService cartService;
     private final ArticleService articleService;
+
     @GetMapping("/cart")
     public String panier(Model model, HttpSession session) {
         Map<Long, Integer> monPanier = cartService.get(session);
         List<Long> mesIdsArticles = monPanier.keySet().stream().toList();
         List<Article> articlePanier = articleService.findByIds(mesIdsArticles);
-        Map<Article, Integer> monPanierArticle = new HashMap<>();
+        LinkedHashMap<Article, Integer> monPanierArticle = new LinkedHashMap<>(); // conserve l'ordre d'insertion
         for (Article article : articlePanier) {
             monPanierArticle.put(article, monPanier.get(article.getId()));
         }
 
         model.addAttribute("cart", monPanierArticle);
+        double total = 0;
+        for (Map.Entry<Article, Integer> article : monPanierArticle.entrySet()) {
+            total += article.getValue() * article.getKey().getPrice();
+        }
+        model.addAttribute("total", total);
         return "panier";
     }
 

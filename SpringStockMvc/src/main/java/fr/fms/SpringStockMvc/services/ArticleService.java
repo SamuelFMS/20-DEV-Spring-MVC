@@ -55,6 +55,6 @@ public class ArticleService {
     }
 
     public List<Article> findByIds(List<Long> ids) {
-        return articleRepository.findAllById(ids);
+        return articleRepository.findAllByIdIn(ids, Sort.by("id"));
     }
 }
