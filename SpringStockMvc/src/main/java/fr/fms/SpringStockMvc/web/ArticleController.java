@@ -94,9 +94,18 @@ public class ArticleController {
     }
 
     @PostMapping("/cart-update")
-    @ResponseBody
-    public ResponseEntity<Void> updateCart(Model model,@RequestParam Long idArticle, @RequestParam int quantity, HttpSession httpSession) {
+    public String updateCart(Model model,
+                             @RequestParam Long idArticle,
+                             @RequestParam int quantity,
+                             @RequestParam(name="page", defaultValue = "0")int page,
+                             @RequestParam(name="keyword", defaultValue ="") String keyword,
+                             @RequestParam(name="categoryId", defaultValue = "") String categoryId,
+                             HttpSession httpSession,
+                             RedirectAttributes redirectAttributes){
         cartService.set(idArticle,quantity, httpSession);
-        return ResponseEntity.noContent().build();
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("categoryId", categoryId);
+        return "redirect:/index";
     }
 }

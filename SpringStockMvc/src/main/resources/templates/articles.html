@@ -62,7 +62,10 @@
                     <td>
                         <form th:if="${cart.containsKey(article.id)}" th:action="@{/cart-update}" method="post">
                             <input type="hidden" name="idArticle" th:value="${article.id}">
-                            <input type="number" name="quantity" class="form-control" min="1" max="99" th:value="${cart.getOrDefault(article.id, 0)}" onchange="this.form.submit()">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <input type="hidden" name="page" th:value="${listArticle.number}">
+                            <input type="hidden" name="categoryId" th:value="${categoryId}">
+                            <input type="number" name="quantity" class="form-control" min="0" max="99" th:value="${cart.getOrDefault(article.id, 0)}" onchange="this.form.submit()">
                         </form>
                     <form th:if="${!cart.containsKey(article.id)}" th:action="@{/cart-add}" method="post">
                         <input type="hidden" name="idArticle" th:value="${article.id}">
