@@ -66,6 +66,9 @@
                         </form>
                     <form th:if="${!cart.containsKey(article.id)}" th:action="@{/cart-add}" method="post">
                         <input type="hidden" name="idArticle" th:value="${article.id}">
+                        <input type="hidden" name="keyword" th:value="${keyword}">
+                        <input type="hidden" name="page" th:value="${listArticle.number}">
+                        <input type="hidden" name="categoryId" th:value="${categoryId}">
                         <button class="btn btn-success">
                             <i class="bi bi-cart-plus me-1"></i>
                             Ajouter au panier
