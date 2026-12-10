@@ -16,16 +16,25 @@
                     Identifiants incorrects.
                 </div>
 
-                <form th:action="@{/login}" method="post">
+                <form th:action="@{/login}"
+                      th:object="${client}"
+                      method="post">
+                    <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+                        <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" class="mb-0"></p>
+                    </div>
                     <div class="mb-3">
                         <label for="username" class="form-label">Identifiant</label>
                         <input type="text" class="form-control" id="username"
-                               name="username" placeholder="Votre identifiant" required>
+                               name="username" placeholder="Votre identifiant"
+                               th:field="*{user}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{user}"></div>
                     </div>
                     <div class="mb-4">
                         <label for="password" class="form-label">Mot de passe</label>
                         <input type="password" class="form-control" id="password"
-                               name="password" placeholder="Votre mot de passe" required>
+                               name="password" placeholder="Votre mot de passe"
+                               th:field="*{hashedpassword}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{hashedpassword}"></div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">
                         Se connecter

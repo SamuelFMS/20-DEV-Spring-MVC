@@ -19,6 +19,9 @@ public class ClientService {
 
     public boolean verifyLogin(String username, String password) {
         Client clientToVerify = clientRepository.findByUser(username);
+        if(clientToVerify == null) {
+            return false;
+        }
         return encoder.matches(clientToVerify.getHashedpassword(), password);
     }
 
