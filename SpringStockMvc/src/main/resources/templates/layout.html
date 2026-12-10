@@ -23,10 +23,16 @@
                 </a>
             </div>
             <div class="navbar-nav flex-row gap-3">
-                <a class="nav-link" th:href="@{/login}">
+                <a class="nav-link" th:href="@{/login}" th:if="${session.clientUsername == null}">
                     Se connecter
                 </a>
-
+                <p class="nav-link" th:if="${session.clientUsername != null}"
+                th:text="${session.clientUsername}"></p>
+                <form method="post" th:action="@{/logout}" th:if="${session.clientUsername != null}">
+                    <button type="submit" class="nav-link" >
+                        Se deconnecter
+                    </button>
+                </form>
             </div>
         </div>
     </nav>

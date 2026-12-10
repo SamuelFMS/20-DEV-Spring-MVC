@@ -1,12 +1,10 @@
 package fr.fms.SpringStockMvc.web;
 
-import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Client;
 import fr.fms.SpringStockMvc.services.ClientService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.apache.catalina.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -27,11 +25,13 @@ public class ClientController {
     }
 
     @PostMapping("/login")
-    public String trylogin(@ModelAttribute("client") @Valid Client client, BindingResult bindingResult) {
+    public String trylogin(@ModelAttribute("client") @Valid Client client,
+                           BindingResult bindingResult,
+                           HttpSession httpSession) {
         if(bindingResult.hasErrors()){
             return "login";
         }
-        if(!clientService.verifyLogin(client.getUser(), client.getHashedpassword())) {
+        if(!clientService.verifyLogin(client.getUser(), client.getHashedpassword(), httpSession)) {
             bindingResult.addError(new ObjectError("userDto", "Le mot de passe ou le login est incorrecte"));
             return "login";
         }
@@ -49,6 +49,12 @@ public class ClientController {
             return "register";
         }
         clientService.tryCreateUser(client.getUser(), client.getHashedpassword());
+        return "redirect:/index";
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpSession session) {
+        clientService.logout(session);
         return "redirect:/index";
     }
 }
