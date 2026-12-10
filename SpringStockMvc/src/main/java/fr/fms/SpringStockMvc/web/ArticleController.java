@@ -3,10 +3,13 @@ package fr.fms.SpringStockMvc.web;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Category;
 import fr.fms.SpringStockMvc.services.ArticleService;
+import fr.fms.SpringStockMvc.services.CartService;
 import fr.fms.SpringStockMvc.services.CategoryService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -14,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
@@ -23,6 +27,7 @@ import java.util.List;
 public class ArticleController {
     private final ArticleService articleService;
     private final CategoryService categoryService;
+    private final CartService cartService;
 
     @GetMapping("/index")
     public String index(Model model,
@@ -68,5 +73,12 @@ public class ArticleController {
         }
         articleService.saveArticle(article);
         return "redirect:/index";
+    }
+
+    @PostMapping("/cart-add")
+    @ResponseBody
+    public ResponseEntity<Void> addToCart(@RequestParam Long idArticle, HttpSession session) {
+        cartService.add(idArticle,1, session);
+        return ResponseEntity.noContent().build();
     }
 }
