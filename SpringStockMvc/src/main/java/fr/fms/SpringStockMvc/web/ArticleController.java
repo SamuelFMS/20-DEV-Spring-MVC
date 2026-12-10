@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.Map;
 
 
 @Controller @RequiredArgsConstructor
@@ -33,7 +34,8 @@ public class ArticleController {
     public String index(Model model,
                         @RequestParam(name="page", defaultValue = "0") int page,
                         @RequestParam(name="keyword", defaultValue = "")String keyword,
-                        @RequestParam(name="categoryId", defaultValue = "") String categoryId){
+                        @RequestParam(name="categoryId", defaultValue = "") String categoryId,
+                        HttpSession httpSession) {
         //List<Article> articles = articleService.getAllArticles();
         Page<Article> articles = articleService.searchArticlesByCategoryId(keyword, categoryId, page, 5);
         List<Category> categories = categoryService.getCategories();
@@ -41,6 +43,8 @@ public class ArticleController {
         model.addAttribute("keyword", keyword);
         model.addAttribute("categories", categories);
         model.addAttribute("categoryId", categoryId);
+        Map<Long, Integer> map = cartService.get(httpSession);
+        model.addAttribute("cart", map);
         return "articles"; // Retourne au Dispatcher Servlet le fichier "articles.html"
     }
 
@@ -77,8 +81,15 @@ public class ArticleController {
 
     @PostMapping("/cart-add")
     @ResponseBody
-    public ResponseEntity<Void> addToCart(@RequestParam Long idArticle, HttpSession session) {
-        cartService.add(idArticle,1, session);
+    public ResponseEntity<Void> addToCart(@RequestParam Long idArticle, HttpSession httpSession) {
+        cartService.add(idArticle,1, httpSession);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/cart-update")
+    @ResponseBody
+    public ResponseEntity<Void> updateCart(Model model,@RequestParam Long idArticle, @RequestParam int quantity, HttpSession httpSession) {
+        cartService.set(idArticle,quantity, httpSession);
         return ResponseEntity.noContent().build();
     }
 }

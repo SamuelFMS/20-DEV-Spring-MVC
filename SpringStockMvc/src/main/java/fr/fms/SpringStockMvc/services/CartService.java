@@ -24,6 +24,16 @@ public class CartService {
         session.setAttribute(PANIER_ATTRIBUTE_NAME, monPanier);
     }
 
+    public void set(Long id, int quantity, HttpSession session) {
+        Map<Long, Integer> monPanier =  (Map<Long, Integer>)session.getAttribute(PANIER_ATTRIBUTE_NAME);
+        if(monPanier == null) {
+            monPanier = new HashMap<>();
+        }
+        quantity = Math.max(quantity, 1);
+        monPanier.put(id, quantity);
+        session.setAttribute(PANIER_ATTRIBUTE_NAME, monPanier);
+    }
+
     public Map<Long, Integer> get(HttpSession session){
         Map<Long, Integer> monPanier =  (Map<Long, Integer>)session.getAttribute(PANIER_ATTRIBUTE_NAME);
         if(monPanier == null) {
